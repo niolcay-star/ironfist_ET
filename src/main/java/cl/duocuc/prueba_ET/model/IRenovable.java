@@ -1,4 +1,6 @@
-package cl.duocuc.prueba_ET.model;
+
+package cl.duoc.ironfit.model;
+
 
 public interface IRenovable {
 
