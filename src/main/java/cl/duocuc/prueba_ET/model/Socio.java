@@ -10,7 +10,7 @@ public class Socio {
     private String rut;
     private String nombreCompleto;
     private String telefono;
-    // Colección tipada: planes del socio (colaboración entre objetos Socio <-> Plan)
+    
     private final List<PlanEntrenamiento> planes = new ArrayList<>();
 
     public Socio(String rut, String nombreCompleto, String telefono) {
@@ -62,7 +62,7 @@ public class Socio {
         }
     }
 
-    /** Elimina un plan usando un Iterator (operación de la API de colecciones). */
+   
     public boolean quitarPlan(String codigo) {
         Iterator<PlanEntrenamiento> it = planes.iterator();
         while (it.hasNext()) {
@@ -74,7 +74,7 @@ public class Socio {
         return false;
     }
 
-    /** Cuenta los planes que no están finalizados. */
+  
     public int contarPlanesVigentes() {
         int total = 0;
         for (PlanEntrenamiento p : planes) {

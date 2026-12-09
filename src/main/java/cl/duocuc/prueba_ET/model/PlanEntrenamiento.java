@@ -86,10 +86,7 @@ public abstract class PlanEntrenamiento implements IRenovable {
         return valorMensual;
     }
 
-    /**
-     * SOBRECARGA de calcularMontoRenovacion(): misma operación con otra firma.
-     * Aplica además un descuento promocional (0 a 50 %) sobre el monto normal.
-     */
+ 
     public double calcularMontoRenovacion(double porcentajeDescuento) {
         if (porcentajeDescuento < 0 || porcentajeDescuento > 50) {
             throw new IllegalArgumentException("El descuento debe estar entre 0 y 50 %.");
