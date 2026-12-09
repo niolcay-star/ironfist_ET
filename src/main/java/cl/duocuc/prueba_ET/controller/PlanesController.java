@@ -21,17 +21,14 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Locale;
 
-/**
- * Controlador de la vista principal. Solo interactúa con los Repository
- * (PlanRepository y SocioRepository); el DAO concreto se inyecta al construirlos.
- */
+
 public class PlanesController {
 
     private final PlanRepository planRepo;
     private final SocioRepository socioRepo;
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
-    // Los Repository llegan inyectados desde App (el controlador no conoce el DAO concreto)
+    
     public PlanesController(PlanRepository planRepo, SocioRepository socioRepo) {
         this.planRepo = planRepo;
         this.socioRepo = socioRepo;
@@ -66,7 +63,7 @@ public class PlanesController {
     @FXML private TableColumn<PlanEntrenamiento, String> colRenovacion;
     @FXML private Label lblMensaje;
 
-    // Colección observable que respalda la tabla + vista filtrada para la búsqueda
+    
     private final ObservableList<PlanEntrenamiento> datos = FXCollections.observableArrayList();
     private final FilteredList<PlanEntrenamiento> filtrados = new FilteredList<>(datos, p -> true);
 
@@ -93,7 +90,7 @@ public class PlanesController {
         colObjetivo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getObjetivoPrincipal()));
         colDetalle.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDetalleEspecifico()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().getDescripcion()));
-        // Polimorfismo: cada subtipo calcula su propio valor mensual
+       
         colValorMensual.setCellValueFactory(c -> new SimpleStringProperty(formatearMoneda(c.getValue().calcularValorMensual())));
         colRenovacion.setCellValueFactory(c -> new SimpleStringProperty(formatearMoneda(c.getValue().calcularMontoRenovacion())));
 
@@ -102,7 +99,6 @@ public class PlanesController {
         tabla.setItems(ordenados);
         tabla.setPlaceholder(new Label("No hay planes registrados. Registra un socio primero si la lista está vacía."));
 
-        // Filtrado dinámico en tiempo real, sin botón de confirmación
         txtBuscar.textProperty().addListener((obs, ant, texto) -> {
             String criterio = texto == null ? "" : texto.trim().toLowerCase();
             filtrados.setPredicate(p -> criterio.isEmpty()
@@ -125,8 +121,7 @@ public class PlanesController {
             loader.setControllerFactory(tipo -> new SociosController(socioRepo));
             Parent root = loader.load();
 
-            // Transferencia de datos entre controladores: el controlador secundario nos
-            // avisa (callback) cuando guarda un socio, y lo dejamos seleccionado en el combo.
+         
             SociosController sociosController = loader.getController();
             sociosController.setAlGuardarSocio(socio -> {
                 cargarSocios();
@@ -139,7 +134,7 @@ public class PlanesController {
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
 
-            // Al cerrar la ventana de socios, refrescamos el ComboBox y la tabla
+          
             cargarSocios();
             cargarTabla();
         } catch (IOException e) {

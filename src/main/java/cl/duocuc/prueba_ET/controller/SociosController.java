@@ -14,13 +14,10 @@ import javafx.stage.Stage;
 
 import java.util.function.Consumer;
 
-/**
- * Controlador de la vista secundaria de socios.
- * Solo habla con el Repository (nunca con el DAO).
- */
+
 public class SociosController {
 
-    // El único colaborador de datos es el Repository (inyectado por constructor desde App).
+    
     private final SocioRepository repositorio;
 
     public SociosController(SocioRepository repositorio) {
@@ -39,13 +36,13 @@ public class SociosController {
     @FXML private TableColumn<Socio, String> colTelefono;
     @FXML private Label lblMensaje;
 
-    // Colección observable que respalda la tabla + vista filtrada para la búsqueda
+    
     private final ObservableList<Socio> datos = FXCollections.observableArrayList();
     private final FilteredList<Socio> filtrados = new FilteredList<>(datos, s -> true);
 
     private Socio socioEnEdicion;
 
-    // Callback con el que el controlador principal recibe el socio guardado (transferencia de datos)
+   
     private Consumer<Socio> alGuardarSocio;
 
     public void setAlGuardarSocio(Consumer<Socio> alGuardarSocio) {
@@ -63,7 +60,7 @@ public class SociosController {
         tablaSocios.setItems(ordenados);
         tablaSocios.setPlaceholder(new Label("No hay socios registrados."));
 
-        // Filtrado dinámico: se recalcula en cada cambio del campo de búsqueda
+       
         txtBuscar.textProperty().addListener((obs, ant, texto) -> {
             String criterio = texto == null ? "" : texto.trim().toLowerCase();
             filtrados.setPredicate(s -> criterio.isEmpty()
