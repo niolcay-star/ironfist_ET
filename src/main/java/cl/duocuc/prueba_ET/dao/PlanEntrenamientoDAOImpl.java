@@ -1,7 +1,7 @@
 package cl.duocuc.prueba_ET.dao;
 
-import cl.duoc.ironfit.model.*;
 import cl.duocuc.prueba_ET.conexion.ConexionBD;
+import cl.duocuc.prueba_ET.model.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -193,7 +193,7 @@ public class PlanEntrenamientoDAOImpl implements PlanEntrenamientoDAO {
         }
     }
 
-    // ---------- métodos auxiliares ----------
+    // métodos auxiliares ----------
 
     private void insertarSubtipo(Connection conn, PlanEntrenamiento plan) throws SQLException, PersistenciaException {
         if (plan instanceof PlanSalaMaquinas sala) {

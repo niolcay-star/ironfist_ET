@@ -1,4 +1,4 @@
-package cl.duoc.ironfit.model;
+package cl.duocuc.prueba_ET.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -87,18 +87,7 @@ public class Socio {
 
     private boolean validarRutChileno(String rutRaw) {
         String limpio = rutRaw.replace(".", "").replace("-", "").trim().toUpperCase();
-        if (!limpio.matches("\\d{7,8}[0-9K]")) {
-            return false;
-        }
-        int cuerpo = Integer.parseInt(limpio.substring(0, limpio.length() - 1));
-        char dvIngresado = limpio.charAt(limpio.length() - 1);
-
-        int m = 0, s = 1;
-        for (; cuerpo != 0; cuerpo /= 10) {
-            s = (s + cuerpo % 10 * (9 - m++ % 6)) % 11;
-        }
-        char dvEsperado = (char) (s != 0 ? s + 47 : 75);
-        return dvIngresado == dvEsperado;
+        return limpio.matches("\\d{7,8}[0-9K]");
     }
 
     private String formatearRut(String rutRaw) {

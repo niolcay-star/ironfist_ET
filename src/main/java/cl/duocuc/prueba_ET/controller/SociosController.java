@@ -1,8 +1,8 @@
-package cl.duoc.ironfit.controller;
+package cl.duocuc.prueba_ET.controller;
 
-import cl.duoc.ironfit.dao.PersistenciaException;
-import cl.duoc.ironfit.model.Socio;
-import cl.duoc.ironfit.repository.SocioRepository;
+import cl.duocuc.prueba_ET.dao.PersistenciaException;
+import cl.duocuc.prueba_ET.model.Socio;
+import cl.duocuc.prueba_ET.repository.SocioRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

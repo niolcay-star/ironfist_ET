@@ -1,4 +1,4 @@
-package cl.duoc.ironfit.model;
+package cl.duocuc.prueba_ET.model;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package cl.duoc.ironfit.model;
+package cl.duocuc.prueba_ET.model;
 
 public enum EstadoPlan {
     PENDIENTE_PAGO(1, "Pendiente de pago"),

@@ -1,6 +1,6 @@
 package cl.duocuc.prueba_ET;
 
-import cl.duoc.ironfit.controller.PlanesController;
+import cl.duocuc.prueba_ET.controller.PlanesController;
 import cl.duocuc.prueba_ET.dao.PlanEntrenamientoDAO;
 import cl.duocuc.prueba_ET.dao.PlanEntrenamientoDAOImpl;
 import cl.duocuc.prueba_ET.dao.SocioDAO;
@@ -10,6 +10,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import cl.duocuc.prueba_ET.repository.PlanRepository;
+import cl.duocuc.prueba_ET.repository.SocioRepository;
 
 import java.io.IOException;
 

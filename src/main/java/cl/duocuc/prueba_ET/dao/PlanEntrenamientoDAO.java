@@ -1,6 +1,6 @@
 package cl.duocuc.prueba_ET.dao;
 
-import cl.duoc.ironfit.model.PlanEntrenamiento;
+import cl.duocuc.prueba_ET.model.PlanEntrenamiento;
 
 import java.util.List;
 

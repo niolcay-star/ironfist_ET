@@ -1,7 +1,7 @@
 package cl.duocuc.prueba_ET.dao;
 
-import cl.duoc.ironfit.model.Socio;
 import cl.duocuc.prueba_ET.conexion.ConexionBD;
+import cl.duocuc.prueba_ET.model.Socio;
 
 import java.sql.*;
 import java.util.ArrayList;
