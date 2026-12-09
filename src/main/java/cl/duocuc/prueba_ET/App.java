@@ -1,12 +1,10 @@
-package cl.duoc.ironfit;
+package cl.duocuc.prueba_ET;
 
 import cl.duoc.ironfit.controller.PlanesController;
-import cl.duoc.ironfit.dao.PlanEntrenamientoDAO;
-import cl.duoc.ironfit.dao.PlanEntrenamientoDAOImpl;
-import cl.duoc.ironfit.dao.SocioDAO;
-import cl.duoc.ironfit.dao.SocioDAOImpl;
-import cl.duoc.ironfit.repository.PlanRepository;
-import cl.duoc.ironfit.repository.SocioRepository;
+import cl.duocuc.prueba_ET.dao.PlanEntrenamientoDAO;
+import cl.duocuc.prueba_ET.dao.PlanEntrenamientoDAOImpl;
+import cl.duocuc.prueba_ET.dao.SocioDAO;
+import cl.duocuc.prueba_ET.dao.SocioDAOImpl;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,7 +12,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-
 
 public class App extends Application {
 

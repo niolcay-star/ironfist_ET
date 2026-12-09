@@ -1,9 +1,8 @@
-package cl.duoc.ironfit.conexion;
+package cl.duocuc.prueba_ET.conexion;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
 
 public class ConexionBD {
 
@@ -18,7 +17,7 @@ public class ConexionBD {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 
-    
+    /** Cierra la conexión (si existe) sin propagar errores. Útil fuera de un try-with-resources. */
     public static void cerrar(Connection conn) {
         if (conn != null) {
             try {
